@@ -1,0 +1,25 @@
+Unde suntem:
+
+Proiect auth_service în Rust cu Axum
+main.rs are router cu 3 routes: POST /register, POST /auth, GET /me
+Handlerii returnează JSON, /register primește email + password din body
+Totul e încă într-un singur fișier main.rs
+
+Pasul următor:
+Separarea în module:
+
+src/handlers/mod.rs + src/handlers/auth.rs — handlerii
+src/models/mod.rs + src/models/user.rs — structurile (RegisterRequest, MessageResponse)
+src/main.rs — doar router + startup
+
+Roadmap mare:
+
+✅ Router + handleri de bază
+⏳ Separare module
+DB cu SQLite + sqlx (useri, parole)
+bcrypt pentru hash parole
+JWT — generare + verificare
+Middleware de autentificare pentru /me
+OAuth layer deasupra — propriul tău OAuth provider
+
+Stack: Rust, Axum, Tokio, SQLite, sqlx, bcrypt, jsonwebtoken
